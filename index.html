@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Injection Demo with Database View</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SQL Injection Demonstration</h1>
+            <p class="subtitle">See how SQL injection affects the database backend</p>
+        </header>
+        
+        <div class="content">
+            <div class="explanation">
+                <h2>What is SQL Injection?</h2>
+                <p>SQL injection is a code injection technique that exploits vulnerabilities in database-driven applications. It occurs when user input is not properly sanitized and is directly used in SQL queries.</p>
+                
+                <div class="code">SELECT * FROM users WHERE username = 'admin' AND password = 'password'</div>
+                
+                <p>If user input is directly inserted into the query without sanitization, an attacker can manipulate the query to gain unauthorized access or modify data.</p>
+                
+                <div class="warning">
+                    <strong>Warning:</strong> This is a demonstration tool only. Never use real credentials in SQL injection testing tools.
+                </div>
+                
+                <h2>How to Use This Tool</h2>
+                <p>1. Try logging in with valid credentials: <strong>admin/password</strong></p>
+                <p>2. Try the example attacks below to see how SQL injection works</p>
+                <p>3. Observe how the SQL query changes and how it affects the database</p>
+                
+                <div class="database-view">
+                    <h3 class="db-title">Database Structure</h3>
+                    <div class="database">
+                        <div class="table">
+                            <div class="table-name">users</div>
+                            <div class="table-content">
+                                <table>
+                                    <tr>
+                                        <th>id</th>
+                                        <th>username</th>
+                                        <th>password</th>
+                                        <th>email</th>
+                                        <th>role</th>
+                                    </tr>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>admin</td>
+                                        <td>password</td>
+                                        <td>admin@example.com</td>
+                                        <td>administrator</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>john</td>
+                                        <td>123456</td>
+                                        <td>john@example.com</td>
+                                        <td>user</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>jane</td>
+                                        <td>qwerty</td>
+                                        <td>jane@example.com</td>
+                                        <td>user</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="demo">
+                <h2>Interactive Demonstration</h2>
+                
+                <div class="login-form">
+                    <h3>Login Form</h3>
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" placeholder="Enter password">
+                    </div>
+                    <button id="login-btn">Login</button>
+                </div>
+                
+                <h3>Generated SQL Query:</h3>
+                <div class="code" id="sql-query">SELECT * FROM users WHERE username = '' AND password = ''</div>
+                
+                <h3>Result:</h3>
+                <div class="result" id="result">Enter credentials and click Login to see the result.</div>
+                
+                <div class="examples">
+                    <h3>Try These Examples:</h3>
+                    
+                    <div class="example" onclick="loadExample(1)">
+                        <div class="example-title">Example 1: Bypass Authentication</div>
+                        <div class="example-desc">Username: <code>admin' --</code> | Password: [anything]</div>
+                    </div>
+                    
+                    <div class="example" onclick="loadExample(2)">
+                        <div class="example-title">Example 2: Always True Condition</div>
+                        <div class="example-desc">Username: <code>' OR '1'='1</code> | Password: <code>' OR '1'='1</code></div>
+                    </div>
+                    
+                    <div class="example" onclick="loadExample(3)">
+                        <div class="example-title">Example 3: Extract Database Structure</div>
+                        <div class="example-desc">Username: <code>' UNION SELECT table_name, column_name, null, null, null FROM information_schema.columns --</code> | Password: [anything]</div>
+                    </div>
+                    
+                    <div class="example" onclick="loadExample(4)">
+                        <div class="example-title">Example 4: Delete Users Table</div>
+                        <div class="example-desc">Username: <code>admin'; DROP TABLE users; --</code> | Password: [anything]</div>
+                    </div>
+                </div>
+                
+                <div class="database-view">
+                    <h3 class="db-title">Database Status</h3>
+                    <div class="database">
+                        <div class="table">
+                            <div class="table-name">users</div>
+                            <div class="table-content">
+                                <table id="users-table">
+                                    <tr>
+                                        <th>id</th>
+                                        <th>username</th>
+                                        <th>password</th>
+                                        <th>email</th>
+                                        <th>role</th>
+                                    </tr>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>admin</td>
+                                        <td>password</td>
+                                        <td>admin@example.com</td>
+                                        <td>administrator</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>john</td>
+                                        <td>123456</td>
+                                        <td>john@example.com</td>
+                                        <td>user</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>jane</td>
+                                        <td>qwerty</td>
+                                        <td>jane@example.com</td>
+                                        <td>user</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>SQL Injection Demonstration Tool | For Educational Purposes Only</p>
+        </footer>
+    </div>
+
+    <script src="script.js" ></script>
+</body>
+</html>
